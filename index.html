@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>GGST Tournament Utilities</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="banner">
+                <img src="img/GGST_Logo.png" alt="Logo de Guilty Gear Strive" class="logo-responsive">
+            </div>
+            <div class="title">
+                <h1>GGST Tournament Utilities</h1>
+            </div>
+        </header>
+
+
+        <!-- POST: Opções para adicionar um novo competidor -->
+        <h2>Add a New Challenger</h2>
+        <section class="newEntry">
+            <input type="text" id="newHandle" placeholder="Player Alias">
+            <select id="newCharacter" class="char-select">
+                <option value="" disabled selected>Select Character</option>
+            </select>
+            <input type="text" id="newTeam" placeholder="Team Tag (max 4, optional)" maxlength="4">
+            <input type="text" id="newLegalName" placeholder="First Name">
+            <input type="text" id="newLegalSurname" placeholder="Surname">
+            <input type="text" id="newAge" placeholder="Age">
+            <button onclick="addEntry()" class="addBtn">Add Entry</button>
+        </section>
+
+
+        <!-- GET & DELETE: Tabela com competidores existentes -->
+        <h2>Registered Challengers</h2>
+        <section class="entries">
+            <table id="entryTable">
+                <tr>
+                    <th>ID</th>
+                    <th>Challenger</th>
+                    <th>Character</th>
+                    <th>Team Tag</th>
+                    <th>First Name</th>
+                    <th>Surname</th>
+                    <th>Age</th>
+                    <th class="delete-bin-th"><img src="img/bin.png" class="delete-bin"></th>
+                </tr>
+            </table>
+        </section>
+
+
+        <!-- PATCH: Tabela para atualizar dados de competidor a partir de um ID -->
+        <h2>Edit Challenger by ID</h2>
+        <section class="patchEntry">
+            <input type="text" id="getId" placeholder="Target ID" class="target-id">
+            <span class="break-line"></span>
+            <input type="text" id="updateHandle" placeholder="New Handle">
+            <select id="updateCharacter" class="char-select">
+                <option value="" disabled selected>New Character</option>
+            </select>
+            <input type="text" id="updateTeam" placeholder="New Team Tag (max 4)" maxlength="4">
+            <input type="text" id="updateLegalName" placeholder="New First Name">
+            <input type="text" id="updateLegalSurname" placeholder="New Surname">
+            <input type="text" id="updateAge" placeholder="New Age">
+            <button onclick="updateEntry()" class="updateBtn">Update</button>
+        </section>
+
+
+        <!-- EXTRA: Organizador de brackets para torneios usando os competidores -->
+        <h2>Round Robin Tournament Organizer</h2>
+        <section class="bracketOrganizer">
+            <div class="tournament-controls">
+                <button id="generateTournamentBtn">Generate Tournament Bracket</button>
+                <button id="clearTournamentBtn">Clear</button>
+            </div>
+            <div id="tournamentInfo" class="tournament-info"></div>
+            <div id="bracket" class="bracket-root"></div>
+        </section>
+
+
+        <!-- GET: Tabela com personagens do roster atual de GGST -->
+        <h2>Character Roster (Season 4)</h2>
+        <section class="characters">
+            <div class="card-grid">
+                <!-- Cards de personagens vão ser inseridos aqui via JS -->
+            </div>
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

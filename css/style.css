@@ -1,0 +1,338 @@
+body {
+	font-family: Arial, sans-serif;
+	margin: 0;
+	background: #f9f9f9;
+}
+
+.container {
+	max-width: 1366px;
+	margin: 40px auto;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+	padding: 0px 24px;
+}
+
+header,
+section {
+	text-align: center;
+}
+
+h1,
+h2 {
+	text-align: center;
+	color: #333;
+}
+
+h2 {
+	margin-top: 128px;
+}
+
+.logo-responsive {
+	max-width: 880px;
+	width: 100%;
+	height: auto;
+	display: block;
+	margin: 0 auto 16px auto;
+}
+
+.delete-bin {
+	width: 24px;
+	height: 24px;
+	transition: transform 0.2s;
+	text-align: center;
+}
+
+.newEntry,
+.patchEntry {
+	margin-bottom: 20px;
+	padding: 10px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 5px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+}
+
+.patchEntry {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: flex-start;
+}
+
+.patchEntry input,
+.patchEntry button {
+	flex: 1 1 180px;
+}
+
+.patchEntry .break-line {
+	flex-basis: 100%;
+	height: 0;
+	/* funciona como uma quebra de linha */
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.target-id {
+	flex: 0 0 80px;
+	max-width: 100px;
+}
+
+/* Largura do botão Update igual ao campo Target ID */
+.patchEntry .updateBtn {
+	flex: 0 0 80px;
+	max-width: 100px;
+}
+
+input,
+button {
+	margin: 5px;
+	padding: 5px;
+}
+
+/* Selects de personagem devem combinar visualmente com inputs de texto */
+select.char-select {
+	margin: 5px;
+	padding: 5px;
+	font: inherit;
+	color: inherit;
+	line-height: 1.2;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	background: #fff;
+	box-sizing: border-box;
+	min-width: 180px;
+}
+
+.newEntry select.char-select,
+.patchEntry select.char-select {
+	flex: 1 1 180px;
+}
+
+select.char-select:focus {
+	outline: none;
+	border-color: #0077cc;
+	box-shadow: 0 0 0 2px rgba(0, 119, 204, 0.15);
+}
+
+/* Cor sutil para opção placeholder (disabled) */
+select.char-select option[disabled] {
+	color: #777;
+}
+
+button {
+	cursor: pointer;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background: #fff;
+	margin-bottom: 24px;
+}
+
+th,
+td {
+	border: 1px solid #ccc;
+	padding: 8px;
+	text-align: left;
+}
+
+th {
+	background: #eee;
+}
+
+tr:nth-child(even) {
+	background: #f2f2f2;
+}
+
+tr:hover {
+	background: rgb(200, 199, 199);
+}
+
+.close {
+	text-align: center;
+	display: block;
+	cursor: pointer;
+}
+
+.close:hover {
+	color: #f44336;
+	font-weight: bolder;
+	cursor: pointer;
+}
+
+.delete-bin-th {
+	text-align: center;
+}
+
+/* Estilos da card grid de personagem */
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 16px;
+	margin: 20px 0;
+	justify-items: center;
+}
+
+.character-card {
+	background: #fff;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	padding: 20px;
+	text-align: center;
+	font-weight: bold;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	transition: transform 0.2s;
+	width: 150px;
+}
+
+.character-card:hover {
+	transform: scale(1.05);
+	background: #f0f0f0;
+}
+
+/* Texto de estilo de luta não deve herdar negrito */
+.character-card .fighting-style {
+	font-weight: normal;
+	font-size: 12px;
+	color: #444;
+	display: block;
+	margin-top: 4px;
+}
+
+/* Estilos do bracket do torneio */
+.tournament-controls {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	margin: 16px 0;
+}
+
+.tournament-info {
+	text-align: center;
+	margin-bottom: 16px;
+}
+
+.bracket-root {
+	display: flex;
+	gap: 24px;
+	overflow-x: auto;
+	padding-bottom: 16px;
+}
+
+.round-column {
+	min-width: 200px;
+	background: #fafafa;
+	border: 1px solid #e2e2e2;
+	border-radius: 8px;
+	padding: 12px;
+}
+
+.round-column h3 {
+	margin-top: 0;
+	font-size: 16px;
+	text-align: center;
+}
+
+.match-card {
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	padding: 8px;
+	margin-bottom: 12px;
+	background: #fff;
+	font-size: 14px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.match-card.wo {
+	background: #eef6ff;
+	border-color: #b5d7ff;
+}
+
+.match-card .player {
+	font-weight: 600;
+}
+
+.match-card .vs {
+	text-align: center;
+	margin: 4px 0;
+	color: #666;
+}
+
+.match-card .winner {
+	margin-top: 6px;
+	font-size: 12px;
+	color: #2e7d32;
+	font-weight: 600;
+}
+
+/* Banner de campeão exibido quando acaba o torneio */
+.champion-banner {
+	margin-top: 12px;
+	padding: 10px 14px;
+	background: linear-gradient(90deg, #fff3c4, #ffeaa7);
+	border: 1px solid #ffd54f;
+	border-radius: 8px;
+	color: #7a5800;
+	font-weight: 700;
+	text-align: center;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.champion-banner::before {
+	content: "🏆 ";
+	margin-right: 4px;
+}
+
+/* Estilos interativos para seleção manual */
+.player.clickable {
+	cursor: pointer;
+	background: #f5faff;
+	border: 1px solid #b5d7ff;
+	border-radius: 4px;
+	padding: 4px 6px;
+	transition: background 0.15s;
+}
+
+.player.clickable:hover {
+	background: #e4f2ff;
+}
+
+.player.selected-winner {
+	background: #d1f7d8 !important;
+	border-color: #6ccf7a !important;
+}
+
+/* Estilo do dummy slot W.O. */
+.player.wo-slot {
+	background: #f7f7f7;
+	border: 1px dashed #bbb;
+	color: #999;
+}
+
+/* Layout aprimorado de informações do jogador */
+.player .player-handle {
+	font-weight: 600;
+	line-height: 1.1;
+}
+
+.player .player-character {
+	font-size: 11px;
+	color: #555;
+	line-height: 1.1;
+	margin-top: 2px;
+	display: block;
+}
+
+/* Imagem do card de personagem */
+.character-thumbnail {
+	width: 100px;
+	height: auto;
+	border-radius: 50%;
+	margin-bottom: 10px;
+}
